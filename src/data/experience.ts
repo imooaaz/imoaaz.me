@@ -19,7 +19,7 @@ export const experience: ExperienceEntry[] = [
   {
     dates: 'Present',
     role: 'Cyber & Product Security Engineer',
-    org: 'Raqyan',
+    org: 'Raqyan LLC',
     type: 'Full-time',
     desc: 'Running delivery from code to production, with security built in.',
     current: true,

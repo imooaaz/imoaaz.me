@@ -1,6 +1,6 @@
 ---
 import { certs, certsCount } from '../../data/certs';
-import { AVATAR } from '../../data/site';
+import { AVATAR, CHANNELS, EMAIL, EMAIL_ICON } from '../../data/site';
 
 // Each word sits under a "redaction" bar that lifts on load (CSS only; skipped with reduced motion).
 const headline = 'I build secure products and break them before attackers do.';
@@ -15,7 +15,7 @@ const badges = badgeOrder
   <div class="container hero-grid">
     <div class="hero-copy">
       <h1 class="hero-title">
-        <span class="hero-kicker">Moaaz Afifi, Cyber &amp; Product Security Engineer</span>
+        <span class="hero-kicker">Moaaz Afifi, Cyber &amp; Product Security Engineer at Raqyan LLC</span>
         <span class="hero-statement">{words.map((w, i) => <><span class="redact" style={`--i:${i}`}>{w}</span>{' '}</>)}</span>
       </h1>
       <p class="hero-lede">Penetration testing, application security and DevSecOps for teams whose products handle customer data and payments. Every finding is ranked by business impact and comes with a fix your developers can ship.</p>
@@ -26,12 +26,20 @@ const badges = badgeOrder
       </div>
     </div>
 
-    <figure class="hero-portrait">
+    <div class="hero-portrait">
       <div class="hero-portrait-frame">
         <img src={AVATAR} alt="Moaaz Afifi" width="600" height="600" fetchpriority="high">
       </div>
-      <figcaption class="hero-status"><span class="status-dot" aria-hidden="true"></span>Available for new engagements</figcaption>
-    </figure>
+      <div class="hero-meta">
+        <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>Available for new engagements</p>
+        <ul class="hero-social" aria-label="Contact and profiles">
+          {CHANNELS.map((c) => (
+            <li><a href={c.href} target="_blank" rel="noopener me" aria-label={c.name} title={c.name}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={c.icon} /></a></li>
+          ))}
+          <li><a href={`mailto:${EMAIL}`} aria-label={`Email ${EMAIL}`} title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={EMAIL_ICON} /></a></li>
+        </ul>
+      </div>
+    </div>
   </div>
 
   <div class="container">

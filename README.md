@@ -1,6 +1,6 @@
 # imoaaz.me
 
-Personal site of **Moaaz Afifi**, Cyber & Product Security Engineer and co-founder of Raqyan.
+Personal site of **Moaaz Afifi**, Cyber & Product Security Engineer at Raqyan LLC.
 
 Live: **https://imoaaz.pages.dev** (Cloudflare Pages project `imoaaz`).
 
