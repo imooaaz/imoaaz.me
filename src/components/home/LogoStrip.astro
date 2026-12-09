@@ -1,22 +1,23 @@
 ---
-import SectionTitle from '../SectionTitle.astro';
+// Static grid (no marquee): a calm, complete view of who the work was for.
+const logos = [
+  { src: '/assets/img/logos/dib.png', alt: 'Dubai Islamic Bank', w: 99, h: 97 },
+  { src: '/assets/img/logos/oracle.png', alt: 'Oracle', w: 440, h: 91 },
+  { src: '/assets/img/logos/mark-dark.png', alt: 'Amazon', w: 214, h: 120 },
+  { src: '/assets/img/logos/mark-green.png', alt: 'iHerb', w: 110, h: 110 },
+  { src: '/assets/img/logos/mark-purple.png', alt: 'StubHub', w: 110, h: 110 },
+  { src: '/assets/img/logos/mark-white.png', alt: '', w: 110, h: 110 },
+  { src: '/assets/img/logos/mark-blue.png', alt: '', w: 106, h: 110 },
+  { src: '/assets/img/logos/mark-cream.png', alt: '', w: 110, h: 110 },
+];
 ---
-<section class="logo-strip" aria-label="Brands I've worked with">
-  <div class="container">
-    <SectionTitle eyebrow="Client engagements">Brands I've worked with</SectionTitle>
-  </div>
-  <div class="marquee">
-    <div class="marquee-track">
-      <div class="marquee-set">
-        <span class="logo-chip"><img src="/assets/img/logos/dib.png" alt="Dubai Islamic Bank" width="99" height="97"></span>
-        <span class="logo-chip"><img src="/assets/img/logos/oracle.png" alt="Oracle" width="440" height="91"></span>
-        <span class="logo-chip"><img src="/assets/img/logos/mark-dark.png" alt="Amazon" width="214" height="120"></span>
-        <span class="logo-chip"><img src="/assets/img/logos/mark-green.png" alt="iHerb" width="110" height="110"></span>
-        <span class="logo-chip"><img src="/assets/img/logos/mark-purple.png" alt="StubHub" width="110" height="110"></span>
-        <span class="logo-chip"><img src="/assets/img/logos/mark-white.png" alt="" width="110" height="110"></span>
-        <span class="logo-chip"><img src="/assets/img/logos/mark-blue.png" alt="" width="106" height="110"></span>
-        <span class="logo-chip"><img src="/assets/img/logos/mark-cream.png" alt="" width="110" height="110"></span>
-      </div>
-    </div>
+<section class="clients" aria-labelledby="clients-title">
+  <div class="container clients-inner">
+    <h2 class="clients-title" id="clients-title">Brands I've worked with</h2>
+    <ul class="logo-grid">
+      {logos.map((l) => (
+        <li class="logo-tile"><img src={l.src} alt={l.alt} width={l.w} height={l.h} loading="lazy"></li>
+      ))}
+    </ul>
   </div>
 </section>

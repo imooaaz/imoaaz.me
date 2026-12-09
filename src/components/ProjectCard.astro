@@ -1,9 +1,9 @@
 ---
 import { KIND_ICONS, type Project } from '../data/projects';
-interface Props { project: Project; delay?: number }
-const { project: p, delay } = Astro.props;
+interface Props { project: Project }
+const { project: p } = Astro.props;
 ---
-<article class="project reveal" style={delay ? `--d:${delay}ms` : undefined} data-kind={p.kind} data-tags={p.kind}>
+<article class="project" data-kind={p.kind}>
   <div class="project-top">
     <span class={`project-icon kind-${p.kind}`} aria-hidden="true">
       <svg viewBox="0 0 24 24" set:html={p.icon ?? KIND_ICONS[p.kind]} />
@@ -12,8 +12,8 @@ const { project: p, delay } = Astro.props;
   </div>
   <h3 class="project-title">{p.title}</h3>
   <p class="project-desc">{p.desc}</p>
-  <ul class="post-tags mono">{p.tags.map((t) => <li>{t}</li>)}</ul>
+  <ul class="tag-list">{p.tags.map((t) => <li>{t}</li>)}</ul>
   {p.links && p.links.length > 0 && (
-    <p class="project-links">{p.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label} ↗</a>)}</p>
+    <p class="project-links">{p.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}<span class="ext" aria-hidden="true">↗</span></a>)}</p>
   )}
 </article>

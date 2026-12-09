@@ -2,18 +2,18 @@
 import SectionTitle from '../SectionTitle.astro';
 import { certs, certsCount } from '../../data/certs';
 ---
-<section class="section theme-dark" id="certs">
+<section class="section section-mist" id="certs">
   <div class="container">
-    <SectionTitle eyebrow="Credentials">{certsCount} professional certifications</SectionTitle>
+    <SectionTitle lede={`${certsCount} professional certifications across offensive security, web and mobile testing, AI security and threat intelligence.`}>Credentials</SectionTitle>
 
     <ul class="cert-grid">
-      {certs.map((c, i) => (
-        <li class="cert reveal" style={i ? `--d:${(i % 3) * 80}ms` : undefined}>
-          <img class:list={['cert-badge', { tile: c.tile }]} src={c.badge} alt="" loading="lazy" width="150" height="150">
+      {certs.map((c) => (
+        <li class="cert">
+          <span class="cert-badge"><img src={c.badge} alt="" loading="lazy" width="150" height="150"></span>
           <div class="cert-txt">
             <h3 class="cert-abbr">{c.abbr}</h3>
             <p class="cert-name">{c.name}</p>
-            <p class="cert-issuer mono">{c.issuer}</p>
+            <p class="cert-issuer">{c.issuer}</p>
           </div>
         </li>
       ))}

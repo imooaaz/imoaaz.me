@@ -4,36 +4,36 @@ import { certsCount, certsShort } from '../../data/certs';
 import { languages } from '../../data/services';
 ---
 <section class="section" id="about">
-  <div class="container">
-    <div class="about-grid">
-      <div>
-        <SectionTitle eyebrow="About">A security engineer with a developer's background</SectionTitle>
-        <div class="about-text">
-          <p class="reveal">I came to security from software development. I read the code, not just the responses, so I understand what the developer intended and where that intent breaks.</p>
-          <p class="reveal" style="--d:90ms">Today I work on both sides: shipping software at Raqyan, and attacking it as a penetration tester and bug bounty researcher. That mix lets me report findings developers can act on, with a fix that fits how the product is actually built.</p>
-        </div>
+  <div class="container split">
+    <div class="split-head">
+      <SectionTitle>A security engineer with a developer's background</SectionTitle>
+    </div>
+    <div class="split-body">
+      <div class="prose-lg">
+        <p>I came to security from software development. I read the code, not just the responses, so I understand what the developer intended and where that intent breaks.</p>
+        <p>Today I work on both sides: shipping software at Raqyan, and attacking it as a penetration tester and bug bounty researcher. That mix lets me report findings developers can act on, with a fix that fits how the product is actually built.</p>
       </div>
 
-      <dl class="facts reveal" style="--d:140ms">
+      <dl class="facts">
         <div class="fact">
-          <dt class="mono">Focus</dt>
+          <dt>Focus</dt>
           <dd>Product security, application security, DevSecOps</dd>
         </div>
         <div class="fact">
-          <dt class="mono">Current roles</dt>
-          <dd>Cyber &amp; Product Security Engineer at Raqyan · Security consultant · HackerOne researcher</dd>
+          <dt>Current roles</dt>
+          <dd>Cyber &amp; Product Security Engineer at Raqyan; security consultant; HackerOne researcher</dd>
         </div>
         <div class="fact">
-          <dt class="mono">Research</dt>
+          <dt>Research</dt>
           <dd><a href="#projects" class="nowrap">CVE-2024-36436</a>, public and private bug bounty programs</dd>
         </div>
         <div class="fact">
-          <dt class="mono">Certifications</dt>
-          <dd><a href="#certs">{certsCount} certifications</a>: {certsShort}</dd>
+          <dt>Certifications</dt>
+          <dd><a href="#certs">{certsCount} certifications</a>, including {certsShort}</dd>
         </div>
         <div class="fact">
-          <dt class="mono">Languages</dt>
-          <dd>{languages.join(' · ')}</dd>
+          <dt>Languages</dt>
+          <dd>{languages.join(' and ')}</dd>
         </div>
       </dl>
     </div>

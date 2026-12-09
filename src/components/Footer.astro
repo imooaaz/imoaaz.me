@@ -6,7 +6,7 @@ const site = [
   { href: '/#about', label: 'About' },
   { href: '/#services', label: 'Services' },
   { href: '/#experience', label: 'Experience' },
-  { href: '/#projects', label: 'Projects' },
+  { href: '/#certs', label: 'Credentials' },
   { href: '/blog/', label: 'Blog', page: 'blog' },
   { href: '/#contact', label: 'Contact' },
 ];
@@ -18,12 +18,12 @@ const elsewhere = [
 ];
 const year = new Date().getFullYear();
 ---
-<footer class="site-footer theme-dark">
+<footer class="site-footer">
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <a class="brand" href="/"><span class="brand-mark mono" aria-hidden="true">MA</span>Moaaz Afifi</a>
-        <p class="footer-tag">Securing products from code to production.</p>
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">MA</span><span class="brand-name">Moaaz Afifi</span></a>
+        <p class="footer-tag">Cyber &amp; Product Security Engineer. Securing products from code to production.</p>
         <a class="footer-mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
       </div>
       <nav class="footer-col" aria-label="Footer">
@@ -39,7 +39,7 @@ const year = new Date().getFullYear();
       <div class="footer-col">
         <p class="footer-head">Elsewhere</p>
         <ul>
-          {elsewhere.map((l) => <li><a href={l.href} target="_blank" rel="noopener me">{l.label} ↗</a></li>)}
+          {elsewhere.map((l) => <li><a href={l.href} target="_blank" rel="noopener me">{l.label}<span class="ext" aria-hidden="true">↗</span></a></li>)}
         </ul>
       </div>
     </div>
@@ -48,7 +48,7 @@ const year = new Date().getFullYear();
       <p class="footer-links">
         <a href="/rss.xml">RSS</a>
         <a href="/.well-known/security.txt">security.txt</a>
-        <a href="#top" class="to-top">Back to top ↑</a>
+        <a href="#top" class="to-top">Back to top</a>
       </p>
     </div>
   </div>

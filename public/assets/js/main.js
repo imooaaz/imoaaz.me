@@ -1,5 +1,5 @@
-/* imoaaz: site chrome: nav, scroll reveals, spotlight, progress, copy,
-   filters, article TOC, contact form.
+/* imoaaz: site chrome: header, mobile menu, scroll-spy, copy buttons,
+   blog filters, article TOC, contact form.
    No frameworks, no dependencies. */
 
 (function () {
@@ -8,30 +8,6 @@
   var reduced =
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* ================= scroll progress bar ================= */
-  var bar = document.querySelector(".scroll-progress");
-  if (bar) {
-    var ticking = false;
-    var update = function () {
-      var h = document.documentElement;
-      var max = h.scrollHeight - h.clientHeight;
-      var x = max > 0 ? h.scrollTop / max : 0;
-      bar.style.transform = "scaleX(" + x + ")";
-      ticking = false;
-    };
-    window.addEventListener(
-      "scroll",
-      function () {
-        if (!ticking) {
-          ticking = true;
-          window.requestAnimationFrame(update);
-        }
-      },
-      { passive: true }
-    );
-    update();
-  }
 
   /* ================= header scrolled state ================= */
   var header = document.querySelector(".site-header");
@@ -48,38 +24,6 @@
       }
     }, { passive: true });
     headerSync();
-  }
-
-  /* ================= scroll reveals ================= */
-  var revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
-  if (revealEls.length && "IntersectionObserver" in window && !reduced) {
-    var ro = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) {
-            e.target.classList.add("in");
-            ro.unobserve(e.target);
-          }
-        });
-      },
-      { threshold: 0, rootMargin: "0px 0px -6% 0px" }
-    );
-    revealEls.forEach(function (el) { ro.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add("in"); });
-  }
-
-  /* ================= hero spotlight ================= */
-  var hero = document.querySelector(".hero");
-  var finePointer =
-    window.matchMedia && window.matchMedia("(pointer: fine)").matches;
-  if (hero && finePointer && !reduced) {
-    hero.classList.add("spotlight");
-    hero.addEventListener("pointermove", function (ev) {
-      var r = hero.getBoundingClientRect();
-      hero.style.setProperty("--mx", ev.clientX - r.left + "px");
-      hero.style.setProperty("--my", ev.clientY - r.top + "px");
-    }, { passive: true });
   }
 
   /* ================= mobile nav toggle ================= */
@@ -109,7 +53,7 @@
 
   /* ================= nav scroll-spy ================= */
   /* tracks every top-level section, so sections without a nav link
-     (writing, skills, certs) clear the highlight instead of leaving a stale one */
+     (business, projects, writing) clear the highlight instead of leaving a stale one */
   var navLinks = Array.prototype.slice.call(
     document.querySelectorAll('.nav-links a[href^="#"], .tabbar a[href^="#"]')
   );
@@ -186,29 +130,7 @@
     });
   });
 
-  /* ================= logo marquee: seamless loop ================= */
-  var mTrack = document.querySelector(".marquee-track");
-  if (mTrack && !reduced) {
-    var mSet = mTrack.querySelector(".marquee-set");
-    var PX_PER_SEC = 90;
-    var ensureSets = function () {
-      var S = mSet.getBoundingClientRect().width;
-      if (S < 40) return;
-      var half = Math.max(1, Math.ceil(window.innerWidth / S) + 1);
-      var total = half * 2;
-      while (mTrack.children.length < total) {
-        var c = mSet.cloneNode(true);
-        c.setAttribute("aria-hidden", "true");
-        mTrack.appendChild(c);
-      }
-      mTrack.style.animationDuration = ((S * half) / PX_PER_SEC).toFixed(2) + "s";
-    };
-    ensureSets();
-    window.addEventListener("load", ensureSets);
-    window.addEventListener("resize", ensureSets);
-  }
-
-  /* ================= filters (blog topics, project kinds) ================= */
+  /* ================= filters (blog topics) ================= */
   document.querySelectorAll(".filter-chips").forEach(function (group) {
     var grid = document.querySelector(group.getAttribute("data-target") || "#post-grid");
     if (!grid) return;
@@ -227,7 +149,7 @@
         items.forEach(function (it) {
           var match = f === "all" || it.getAttribute("data-tags").split(",").indexOf(f) !== -1;
           it.hidden = !match;
-          if (match) { shown++; it.classList.add("in"); }
+          if (match) shown++;
         });
         if (empty) empty.hidden = shown > 0;
       });
@@ -455,19 +377,6 @@
     });
     syncIntent();
   }
-
-  /* ================= cursor glow on cards ================= */
-  if (finePointer && !reduced) {
-    document.querySelectorAll(".project, .post-card, .cert, .work-row, .contact-form, .intent, .blog-side, .pillar, .author-card").forEach(function (el) {
-      el.classList.add("glow-card");
-      el.addEventListener("pointermove", function (ev) {
-        var r = el.getBoundingClientRect();
-        el.style.setProperty("--gx", ev.clientX - r.left + "px");
-        el.style.setProperty("--gy", ev.clientY - r.top + "px");
-      }, { passive: true });
-    });
-  }
-
 
   /* ================= experience: "Show details" on phones ================= */
   document.querySelectorAll(".exp .tl-item").forEach(function (item) {

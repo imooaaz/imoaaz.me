@@ -1,5 +1,4 @@
 ---
-import Ambient from '../components/Ambient.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import TabBar from '../components/TabBar.astro';
@@ -40,7 +39,7 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replaceAll('<', '\\u003c') : 
   {noindex && <meta name="robots" content="noindex">}
   {canonical && <link rel="canonical" href={canonical}>}
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f6f7f9">
+  <meta name="theme-color" content="#0e1a2b">
 
   {ogType && <meta property="og:type" content={ogType}>}
   {ogTitle && <meta property="og:title" content={ogTitle}>}
@@ -63,18 +62,13 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replaceAll('<', '\\u003c') : 
   <link rel="alternate" type="application/rss+xml" title="Moaaz Afifi | Blog" href="/rss.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css">
-  <!-- Without JS nothing adds .in, so show scroll-reveal content straight away. -->
-  <noscript><style>.reveal { opacity: 1 !important; transform: none !important; filter: none !important; }</style></noscript>
   {jsonLdText && <script is:inline type="application/ld+json" set:html={jsonLdText} />}
 </head>
 <body id={isHome ? undefined : 'top'} class={bodyClass}>
 
   <a class="skip-link" href="#main">Skip to content</a>
-  <Ambient />
-  {page !== '404' && <div class="scroll-progress" aria-hidden="true"></div>}
-
   <Header page={page} />
 
   <main id="main">

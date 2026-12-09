@@ -27,32 +27,32 @@ const filters = [
 >
   <BlogHero />
 
-  <section class="section" id="posts">
+  <section class="section section-top-flush" id="posts">
     <div class="container">
       <Pillars />
 
-      <div class="posts-head">
-        <SectionTitle eyebrow="All posts">Latest articles</SectionTitle>
-        <div class="filter-chips reveal" role="group" aria-label="Filter by topic">
+      <SectionTitle>
+        Latest articles
+        <div slot="action" class="filter-chips" role="group" aria-label="Filter by topic">
           {filters.map((f, i) => (
             <button type="button" class:list={['chip', { 'is-active': i === 0 }]} data-filter={f.key} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>
           ))}
         </div>
-      </div>
+      </SectionTitle>
 
       <div class="card-grid" id="post-grid">
         {posts.map((post, i) => (
-          <PostCard post={post} featured={i === 0} lazy={i > 0} reveal delay={i * 80} filterable />
+          <PostCard post={post} featured={i === 0} lazy={i > 0} filterable />
         ))}
       </div>
       <p class="filter-empty" id="filter-empty" hidden>No articles on that topic yet.</p>
 
-      <aside class="medium-cta reveal">
+      <aside class="medium-cta">
         <div>
           <p class="medium-cta-title">Also on Medium</p>
           <p class="medium-cta-text">I publish there too. Follow to get new write-ups in your feed.</p>
         </div>
-        <a class="btn" href={SOCIALS.medium} target="_blank" rel="noopener me">Follow on Medium ↗</a>
+        <a class="btn" href={SOCIALS.medium} target="_blank" rel="noopener me">Follow on Medium<span class="ext" aria-hidden="true">↗</span></a>
       </aside>
     </div>
   </section>
