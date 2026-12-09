@@ -5,13 +5,13 @@ import { getPosts } from '../../lib/posts';
 
 const latest = (await getPosts()).slice(0, 3);
 ---
-<section class="section" id="writing">
+<section class="section section-top-flush" id="writing">
   <div class="container">
-    <div class="posts-head">
-      <SectionTitle eyebrow="Writing">Research &amp; write-ups</SectionTitle>
-      <a class="btn reveal" href="/blog/">View all posts</a>
-    </div>
-    <div class="card-grid card-grid-3 swipe reveal">
+    <SectionTitle lede="Write-ups from real findings: how the bug was found, why it mattered, and how it was fixed.">
+      Writing
+      <a slot="action" class="btn btn-ghost" href="/blog/">All articles</a>
+    </SectionTitle>
+    <div class="card-grid card-grid-3">
       {latest.map((post) => <PostCard post={post} />)}
     </div>
   </div>

@@ -1,6 +1,16 @@
 ---
-/** Section heading; CSS draws the mono eyebrow label from data-eyebrow. */
-interface Props { eyebrow: string }
-const { eyebrow } = Astro.props;
+/**
+ * Section heading: serif title, optional one-line lede under it,
+ * and an optional action (e.g. "View all posts") on the right via slot="action".
+ */
+interface Props { lede?: string }
+const { lede } = Astro.props;
+const hasAction = Astro.slots.has('action');
 ---
-<h2 class="section-title reveal" data-eyebrow={eyebrow}><slot /></h2>
+<div class:list={['section-head', { 'has-action': hasAction }]}>
+  <div class="section-head-text">
+    <h2 class="section-title"><slot /></h2>
+    {lede && <p class="section-lede">{lede}</p>}
+  </div>
+  {hasAction && <div class="section-action"><slot name="action" /></div>}
+</div>

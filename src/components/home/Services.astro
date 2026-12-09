@@ -2,24 +2,24 @@
 import SectionTitle from '../SectionTitle.astro';
 import { services, domains } from '../../data/services';
 ---
-<section class="section" id="services">
+<section class="section section-mist" id="services">
   <div class="container">
-    <SectionTitle eyebrow="Services">What I can do for your team</SectionTitle>
-    <p class="section-lede reveal">From the first design review to the final retest: security work that fits how your team already ships.</p>
+    <SectionTitle lede="From the first design review to the final retest: security work that fits how your team already ships.">Services</SectionTitle>
 
-    <ol class="work-list">
-      {services.map((s, i) => (
-        <li class="work-row reveal" style={i ? `--d:${i * 70}ms` : undefined}>
-          <h3 class="work-name">{s.name}</h3>
-          <div class="work-body">
-            <p>{s.desc}</p>
-            <p class="work-tags mono">{s.tags.join(' · ')}</p>
+    <ul class="service-list">
+      {services.map((s) => (
+        <li class="service">
+          <h3 class="service-name">{s.name}</h3>
+          <div class="service-body">
+            <p class="service-desc">{s.desc}</p>
+            <ul class="service-tags" aria-label="Includes">{s.tags.map((t) => <li>{t}</li>)}</ul>
           </div>
         </li>
       ))}
-    </ol>
-    <div class="domains reveal">
-      <p class="domains-head mono">Security domains I cover</p>
+    </ul>
+
+    <div class="domains">
+      <h3 class="domains-head">Security domains I cover</h3>
       <ul class="domains-list">
         {domains.map((d) => <li>{d}</li>)}
       </ul>

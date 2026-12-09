@@ -1,22 +1,14 @@
 ---
 import SectionTitle from '../SectionTitle.astro';
 import ProjectCard from '../ProjectCard.astro';
-import { projects, projectFilters } from '../../data/projects';
+import { projects } from '../../data/projects';
 ---
 <section class="section" id="projects">
   <div class="container">
-    <div class="posts-head">
-      <SectionTitle eyebrow="Projects & tools">Things I've built and shipped</SectionTitle>
-      <div class="filter-chips reveal" role="group" aria-label="Filter projects" data-target="#project-grid">
-        {projectFilters.map((f, i) => (
-          <button type="button" class:list={['chip', { 'is-active': i === 0 }]} data-filter={f.key} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>
-        ))}
-      </div>
-    </div>
+    <SectionTitle lede="Vulnerabilities I've disclosed and tools I've released.">Research &amp; tools</SectionTitle>
 
-    <div class="project-grid swipe" id="project-grid">
-      {projects.map((p, i) => <ProjectCard project={p} delay={i * 80} />)}
+    <div class="project-grid">
+      {projects.map((p) => <ProjectCard project={p} />)}
     </div>
-    <p class="filter-empty" hidden>Nothing here yet.</p>
   </div>
 </section>

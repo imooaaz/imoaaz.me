@@ -30,5 +30,6 @@ export const certs: Cert[] = [
 /** How the count reads on the page: a rounded "10+" rather than the exact number. */
 export const certsCount = '10+';
 
-/** Short line for tight spots (about, blog bio): the first three, then "and more". */
-export const certsShort = `${certs.slice(0, 3).map((c) => c.abbr).join(' · ')} and more`;
+/** Short line for tight spots (about, blog bio): the first three as prose, e.g. "OSCP, eCPPT and eWPTX". */
+const lead = certs.slice(0, 3).map((c) => c.abbr);
+export const certsShort = `${lead.slice(0, -1).join(', ')} and ${lead[lead.length - 1]}`;

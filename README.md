@@ -8,8 +8,8 @@ Live: **https://imoaaz.pages.dev** (Cloudflare Pages project `imoaaz`).
 
 [Astro](https://astro.build) with static output only: every page is pre-rendered HTML in `dist/`, with no server and no framework runtime in the browser.
 
-- One global stylesheet: `public/assets/css/style.css` (Inter + JetBrains Mono, deep-gold accent; tokens in `:root`). Components use its class names directly; there are no scoped styles.
-- One script: `public/assets/js/main.js` handles the header, mobile menu, scroll-spy, reveals, filters, article TOC, copy buttons, contact form (Web3Forms + lazy hCaptcha), and the experience "Show details" toggle. It is plain JS with no dependencies, so no React islands are needed.
+- One global stylesheet: `public/assets/css/style.css` (Geist for text, Geist Mono for technical data only; navy ink bands, white paper, one amber accent; tokens in `:root`). Components use its class names directly; there are no scoped styles. The only ambient motion is the hero headline lifting out of redaction bars on load (CSS only, off with reduced motion).
+- One script: `public/assets/js/main.js` handles the header, mobile menu, scroll-spy, blog filters, article TOC, copy buttons, contact form (Web3Forms + lazy hCaptcha), and the experience "Show details" toggle. It is plain JS with no dependencies, so no React islands are needed.
 
 ```
 src/
@@ -18,12 +18,11 @@ src/
     Header.astro              top nav + mobile menu
     Footer.astro              site footer
     TabBar.astro              bottom tab bar (phones)
-    Ambient.astro             fixed background glow
-    SectionTitle.astro        section heading with the eyebrow label
+    SectionTitle.astro        section heading, optional lede, optional slot="action"
     PostCard.astro            blog card (full / compact / featured)
     ProjectCard.astro         project card
-    home/*.astro              home page sections (hero, experience, business, ...)
-    blog/*.astro              blog hero scene + pillars
+    home/*.astro              home page sections (hero, clients, about, services, ...)
+    blog/*.astro              blog page header + pillars
   content/blog/*.md           blog posts (one Markdown file each)
   data/
     experience.ts             experience timeline, education, volunteering
@@ -82,15 +81,13 @@ Add an object to `projects` in `src/data/projects.ts`:
 ```ts
 {
   title: 'my-tool',
-  kind: 'tool',                       // tool | research | product (filter + icon colour)
+  kind: 'tool',                       // tool | research | product (icon and its colour)
   kindLabel: 'Tool · Open source',
   desc: 'What it does, in one line.',
   tags: ['javascript', 'recon'],
   links: [{ label: 'Code', href: 'https://github.com/...' }],  // optional
 }
 ```
-
-If you add the first `product`, also add `{ key: 'product', label: 'Products' }` to `projectFilters`.
 
 ## Add an experience entry
 

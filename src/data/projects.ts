@@ -6,7 +6,7 @@ export type ProjectKind = 'product' | 'tool' | 'research';
 
 export interface Project {
   title: string;
-  /** Drives the filter chips and the icon colour. */
+  /** Drives the icon and its colour. */
   kind: ProjectKind;
   /** Label above the title, e.g. "Tool · Open source". */
   kindLabel: string;
@@ -41,11 +41,4 @@ export const projects: Project[] = [
     desc: 'A vulnerability I found and reported privately to the vendor through coordinated disclosure. It was assigned a CVE ID.',
     tags: ['vulnerability research', 'disclosure'],
   },
-];
-
-/** Filter chips shown above the grid (only kinds that have entries are worth listing). */
-export const projectFilters: { key: 'all' | ProjectKind; label: string }[] = [
-  { key: 'all', label: 'All' },
-  { key: 'tool', label: 'Tools' },
-  { key: 'research', label: 'Research' },
 ];
